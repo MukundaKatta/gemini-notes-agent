@@ -11,7 +11,7 @@ import os
 
 import streamlit as st
 
-from agent.tools import STUB_TOOLS, WORKSPACE_FIXTURE, notion_toolset
+from agent.tools import STUB_TOOLS, WORKSPACE_FIXTURE
 
 
 st.set_page_config(page_title="Notion notes agent", page_icon="N", layout="wide")
@@ -80,7 +80,8 @@ if question.strip():
 
         cutoff = datetime.now(timezone.utc) - timedelta(days=7)
         recent = [
-            p for p in WORKSPACE_FIXTURE["pages"]
+            p
+            for p in WORKSPACE_FIXTURE["pages"]
             if p["parent_db"] == "db_tasks"
             and datetime.fromisoformat(p["created_time"]) >= cutoff
         ]
@@ -95,9 +96,10 @@ if question.strip():
         for p in active:
             st.markdown(f"- **{p['title']}** (owner: {p['owner']})")
     elif "meeting" in q or "sync" in q or "summari" in q:
-        hits = STUB_TOOLS["search"](query="sync")["results"] or STUB_TOOLS["search"](
-            query="meeting"
-        )["results"]
+        hits = (
+            STUB_TOOLS["search"](query="sync")["results"]
+            or STUB_TOOLS["search"](query="meeting")["results"]
+        )
         st.success(f"{len(hits)} matching notes:")
         for p in hits:
             st.markdown(f"- **{p['title']}** — {p.get('body', '')}")

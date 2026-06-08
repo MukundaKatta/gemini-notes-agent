@@ -58,9 +58,9 @@ def test_query_database_filters(monkeypatch):
     todo = query_database(database_id="db_tasks", filter_status="Todo")["results"]
     assert todo and all(p["status"] == "Todo" for p in todo)
 
-    hackathon = query_database(
-        database_id="db_tasks", filter_project="Hackathon"
-    )["results"]
+    hackathon = query_database(database_id="db_tasks", filter_project="Hackathon")[
+        "results"
+    ]
     assert hackathon and all(p["project"] == "Hackathon" for p in hackathon)
 
 
